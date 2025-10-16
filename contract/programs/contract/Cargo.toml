@@ -1,0 +1,28 @@
+[package]
+name = "contract"
+version = "0.1.0"
+description = "Created with Anchor"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "contract"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+
+[dependencies]
+anchor-lang = "0.31.1"
+anchor-spl = "0.31.1"
+base64ct = "1.6.0"
+
+# NOTE: Removed Pyth dependency to avoid pulling rand/getrandom into the SBF build.
+# We will use on-chain state-only pricing (price_usd_cents) and not read an oracle on-chain.
+
+## Note: Do not use [patch.crates-io] here; if needed, apply patches at the workspace root.
